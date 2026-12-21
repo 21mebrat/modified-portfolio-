@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+:root {
+  /* Light Theme — Warm Limestone & Terracotta (WCAG 2.2 AA/AAA validated) */
+  --bg-canvas: #F5F1EA;
+  --bg-surface: #ECE6DA;
+  --bg-surface-alt: #E3DBD0;
+  --bg-ink: #161513;
+
+  --text-primary: #161513;
+  --text-secondary: #57524A;
+  --text-on-ink: #F5F1EA;
+  --text-muted-on-ink: #B8B2A6;
+
+  --accent-primary: #A4381B;
+  --accent-fill: #A4381B;
+  --accent-fill-hover: #8C2E14;
+  --accent-on-ink: #EA7B59;
+  --accent-olive: #3B593F;
+
+  --border-hairline: rgba(22, 21, 19, 0.13);
+  --border-hairline-on-ink: rgba(245, 241, 234, 0.16);
+  --border-strong: #7C756A;
+  --focus-ring: #A4381B;
+
+  --container-max: 1380px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  /* Dark Theme — Roasted Basalt & Terracotta (WCAG 2.2 AA/AAA validated) */
+  --bg-canvas: #161513;
+  --bg-surface: #1E1C19;
+  --bg-surface-alt: #282521;
+  --bg-ink: #0E0D0C;
+
+  --text-primary: #F5F1EA;
+  --text-secondary: #BDB6A9;
+  --text-on-ink: #F5F1EA;
+  --text-muted-on-ink: #BDB6A9;
+
+  --accent-primary: #EA7B59;
+  --accent-fill: #B83E1C;
+  --accent-fill-hover: #9E3214;
+  --accent-on-ink: #EA7B59;
+  --accent-olive: #7BB082;
+
+  --border-hairline: rgba(245, 241, 234, 0.13);
+  --border-hairline-on-ink: rgba(245, 241, 234, 0.16);
+  --border-strong: #8A8276;
+  --focus-ring: #EA7B59;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: var(--accent-fill);
+  color: #ffffff;
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  background: var(--bg-ink);
+  color: var(--text-on-ink);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Architectural folio */
+.hero-folio { padding-top: 1.25rem; }
+.folio-meta, .folio-bottom, .folio-portrait figcaption {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.folio-meta, .folio-bottom, .folio-portrait figcaption, .folio-meta-location {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.folio-meta { color: var(--text-secondary); border-bottom: 1px solid var(--border-hairline); padding-bottom: 1rem; }
+.folio-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; padding-block: clamp(2rem, 5vw, 5rem); }
+.folio-copy { min-width: 0; }
+.folio-kicker { display: flex; align-items: center; gap: .75rem; color: var(--accent-primary); font: 500 .75rem var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
+.folio-kicker span { width: 2rem; height: 1px; background: currentColor; }
+.folio-copy h1 { font-family: var(--font-serif); font-size: clamp(4.2rem, 8.8vw, 9rem); line-height: .94; letter-spacing: -.055em; margin-top: 1.4rem; }
+.folio-copy h1 em { display: block; font-weight: 400; color: var(--accent-primary); }
+.folio-statement { font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 3rem); line-height: 1.08; max-width: 23ch; margin-top: 1.5rem; }
+.folio-intro { color: var(--text-secondary); max-width: 52ch; margin-top: 1rem; font-size: 1rem; line-height: 1.65; }
+.folio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.75rem; }
+.folio-primary, .folio-secondary { display: inline-flex; align-items: center; gap: .65rem; min-height: 46px; font-size: .9rem; font-weight: 600; }
+.folio-primary { background: var(--accent-fill); color: white; padding: .75rem 1.2rem; transition: background .2s; }
+.folio-primary:hover { background: var(--accent-fill-hover); }
+.folio-secondary { border-bottom: 1px solid var(--border-strong); }
+.folio-secondary:hover, .folio-bottom a:hover { color: var(--accent-primary); }
+.folio-portrait { margin: 0; min-width: 0; }
+.portrait-stage { position: relative; overflow: hidden; aspect-ratio:  400 / 460; background: var(--bg-surface-alt); border: 1px solid var(--border-strong); }
+.portrait-drawing { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--border-strong); opacity: .68; }
+.portrait-image { object-fit: contain; object-position: center bottom; }
+.portrait-index { position: absolute; top: .9rem; left: .9rem; font: .65rem var(--font-mono); color: var(--text-secondary); }
+.folio-portrait figcaption { padding-top: .85rem; color: var(--text-secondary); }
+.folio-portrait figcaption span:last-child { display: flex; align-items: center; gap: .25rem; }
+.folio-bottom { border-top: 1px solid var(--border-hairline); padding-block: 1.15rem; color: var(--text-secondary); }
+.folio-bottom strong { color: var(--text-primary); font-weight: 500; margin-left: .5rem; }
+.folio-bottom a { color: var(--accent-primary); }
+@media (max-width: 767px) {
+  .folio-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .folio-copy h1 { font-size: clamp(4.2rem, 16vw, 7rem); }
+  .folio-meta-location { display: none; }
+  .folio-bottom { align-items: flex-start; flex-direction: column; gap: .6rem; }
+  .folio-portrait { max-width: 30rem; width: 100%; margin-inline: auto; }
+}
